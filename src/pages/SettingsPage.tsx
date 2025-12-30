@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { 
   Settings, 
@@ -18,6 +19,7 @@ import { DokiCard } from "@/components/ui/DokiCard";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/contexts/AuthContext";
 
 const integrations = [
   { id: "google-calendar", name: "Google Calendar", icon: "📅", connected: true },
@@ -27,6 +29,9 @@ const integrations = [
 ];
 
 const SettingsPage = () => {
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
+  
   const [notifications, setNotifications] = useState({
     focusReminders: true,
     meetingAlerts: true,
@@ -39,6 +44,11 @@ const SettingsPage = () => {
     meetingLimit: 4,
     autoDelegate: false,
   });
+
+  const handleSignOut = () => {
+    logout();
+    navigate('/auth', { replace: true });
+  };
 
   return (
     <AppLayout>
@@ -58,11 +68,13 @@ const SettingsPage = () => {
           <DokiCard variant="elevated" hover={false}>
             <div className="flex items-center gap-4">
               <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-                <span className="text-xl font-bold text-primary">JD</span>
+                <span className="text-xl font-bold text-primary">
+                  {user?.name?.charAt(0).toUpperCase() || user?.email?.charAt(0).toUpperCase() || 'U'}
+                </span>
               </div>
               <div className="flex-1">
-                <h3 className="text-lg font-semibold text-foreground">John Doe</h3>
-                <p className="text-sm text-muted-foreground">Engineer • Product Team</p>
+                <h3 className="text-lg font-semibold text-foreground">{user?.name || 'User'}</h3>
+                <p className="text-sm text-muted-foreground">{user?.email}</p>
               </div>
               <Button variant="outline" size="sm">
                 Edit Profile
@@ -211,7 +223,7 @@ const SettingsPage = () => {
                     <p className="text-sm text-muted-foreground">Log out of your account</p>
                   </div>
                 </div>
-                <Button variant="destructive" size="sm">
+                <Button variant="destructive" size="sm" onClick={handleSignOut}>
                   Sign Out
                 </Button>
               </div>
