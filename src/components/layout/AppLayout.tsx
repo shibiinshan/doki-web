@@ -14,6 +14,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -21,6 +22,7 @@ interface AppLayoutProps {
 
 const navItems = [
   { path: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { path: "/workweek", label: "My Workweek", icon: Calendar },
   { path: "/focus", label: "Focus", icon: Target },
   { path: "/meetings", label: "Meetings", icon: Calendar },
   { path: "/delegation", label: "Delegation", icon: Share2 },
@@ -31,7 +33,15 @@ const navItems = [
 export const AppLayout = ({ children }: AppLayoutProps) => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
-
+  const { user, logout } = useAuth();
+  const getInitials = (name = "") => {
+    return name
+      .trim()
+      .split(/\s+/)        // split by spaces
+      .slice(0, 2)         // take first two words
+      .map(word => word[0]?.toUpperCase())
+      .join("");
+  };
   return (
     <div className="min-h-screen bg-background">
       {/* Desktop Sidebar */}
@@ -39,11 +49,18 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
         <div className="flex flex-col flex-1 bg-card border-r border-border">
           {/* Logo */}
           <div className="flex items-center gap-3 px-6 py-5 border-b border-border">
-            <div className="w-10 h-10 rounded-xl gradient-primary flex items-center justify-center shadow-glow">
-              <Sparkles className="w-5 h-5 text-primary-foreground" />
+            <div className="rounded-full bg-white flex items-center justify-center shadow-glow">
+              <img
+                src="/icon.ico.jpeg"
+                alt="App icon"
+                className="w-14 h-14 object-contain rounded-full"
+              />
             </div>
-            <span className="text-xl font-bold text-foreground">Doki</span>
+
+            <span className="text-xl font-bold text-gradient">Doki</span>
           </div>
+
+
 
           {/* Navigation */}
           <nav className="flex-1 px-4 py-6 space-y-1">
@@ -70,15 +87,23 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
 
           {/* User section */}
           <div className="p-4 border-t border-border">
-            <div className="flex items-center gap-3 px-3 py-2">
-              <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center">
-                <span className="text-sm font-semibold text-primary">JD</span>
+            <Link to="/settings">
+              <div className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer">
+                <div className="w-9 h-9 rounded-full bg-primary/10 overflow-hidden flex items-center justify-center">
+                  {user?.avatar ? (
+                    <img src={user.avatar} alt={user.name || "User"} className="w-full h-full object-cover" />
+                  ) : (
+                    <span className="text-sm font-semibold text-primary">
+                      {getInitials(user?.name)}
+                    </span>
+                  )}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium text-foreground truncate"> {user?.name}</p>
+                  <p className="text-xs text-muted-foreground truncate">Engineer</p>
+                </div>
               </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-foreground truncate">John Doe</p>
-                <p className="text-xs text-muted-foreground truncate">Engineer</p>
-              </div>
-            </div>
+            </Link>
           </div>
         </div>
       </aside>
@@ -90,7 +115,8 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
             <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center">
               <Sparkles className="w-4 h-4 text-primary-foreground" />
             </div>
-            <span className="text-lg font-bold text-foreground">Doki</span>
+            <span className="text-xl font-bold text-gradient">Doki</span>
+
           </div>
           <Button
             variant="ghost"

@@ -1,9 +1,9 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { 
-  BarChart3, 
-  Target, 
-  Users, 
+import {
+  BarChart3,
+  Target,
+  Users,
   Share2,
   TrendingUp,
   TrendingDown,
@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   ArrowRight
 } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { DokiCard } from "@/components/ui/DokiCard";
 import { ScoreBar } from "@/components/ui/ScoreBar";
@@ -47,18 +48,22 @@ const InsightsPage = () => {
 
   return (
     <AppLayout>
-      <div className="p-4 sm:p-6 lg:p-8 pb-24 lg:pb-8">
+      <div className="relative min-h-[calc(100vh-4rem)] overflow-hidden">
+        {/* Immersive Background */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-[10%] left-[-5%] w-[450px] h-[450px] bg-primary/5 blur-[120px] rounded-full animate-soft-pulse" />
+          <div className="absolute bottom-0 right-[15%] w-[500px] h-[500px] bg-primary/3 blur-[100px] rounded-full animate-slow-drift" />
+        </div>
+
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          className="space-y-6"
+          className="relative z-10 p-4 sm:p-5 lg:p-6 pb-24 lg:pb-8 space-y-4"
         >
-          {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Weekly Insights</h1>
-              <p className="text-muted-foreground">Dec 23 - Dec 29, 2024</p>
-            </div>
+          <PageHeader
+            title="Weekly Insights"
+            description="Intelligence snapshot for Dec 23 - Dec 29"
+          >
             <div className="flex gap-2">
               <Button variant="outline" size="sm">
                 <Calendar className="w-4 h-4 mr-2" />
@@ -68,140 +73,160 @@ const InsightsPage = () => {
                 Export
               </Button>
             </div>
-          </div>
+          </PageHeader>
 
           {/* Score Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <DokiCard variant="focus" hover={false}>
-              <div className="flex items-center justify-between mb-4">
+            <DokiCard variant="glass" hover={false} className="p-4 border-primary/20 bg-primary/5">
+              <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-focus/20 flex items-center justify-center">
-                    <Target className="w-5 h-5 text-focus" />
+                  <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/10">
+                    <Target className="w-4.5 h-4.5 text-primary" />
                   </div>
-                  <span className="font-semibold text-foreground">Focus</span>
+                  <span className="text-sm font-black text-foreground uppercase tracking-widest">Focus</span>
                 </div>
-                <div className="flex items-center gap-1 text-sm text-focus font-medium">
-                  <TrendingUp className="w-4 h-4" />
+                <div className="flex items-center gap-1 text-[11px] text-primary font-black uppercase">
+                  <TrendingUp className="w-3.5 h-3.5" />
                   {weeklyData.focusScore.change}
                 </div>
               </div>
-              <div className="text-4xl font-bold text-foreground mb-2">{weeklyData.focusScore.current}</div>
-              <p className="text-sm text-muted-foreground">vs {weeklyData.focusScore.previous} last week</p>
+              <div className="text-3xl font-bold text-foreground tracking-tight">{weeklyData.focusScore.current}</div>
+              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">vs {weeklyData.focusScore.previous} baseline</p>
             </DokiCard>
 
-            <DokiCard variant="collaboration" hover={false}>
-              <div className="flex items-center justify-between mb-4">
+            <DokiCard variant="glass" hover={false} className="p-4 border-blue-500/20 bg-blue-500/5">
+              <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-collaboration/20 flex items-center justify-center">
-                    <Users className="w-5 h-5 text-collaboration" />
+                  <div className="w-9 h-9 rounded-lg bg-blue-500/10 flex items-center justify-center border border-blue-500/10">
+                    <Users className="w-4.5 h-4.5 text-blue-500" />
                   </div>
-                  <span className="font-semibold text-foreground">Collaboration</span>
+                  <span className="text-sm font-black text-foreground uppercase tracking-widest">Team</span>
                 </div>
-                <div className="flex items-center gap-1 text-sm text-collaboration font-medium">
-                  <TrendingUp className="w-4 h-4" />
+                <div className="flex items-center gap-1 text-[11px] text-blue-500 font-black uppercase">
+                  <TrendingUp className="w-3.5 h-3.5" />
                   {weeklyData.collaborationScore.change}
                 </div>
               </div>
-              <div className="text-4xl font-bold text-foreground mb-2">{weeklyData.collaborationScore.current}</div>
-              <p className="text-sm text-muted-foreground">vs {weeklyData.collaborationScore.previous} last week</p>
+              <div className="text-3xl font-bold text-foreground tracking-tight">{weeklyData.collaborationScore.current}</div>
+              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">vs {weeklyData.collaborationScore.previous} baseline</p>
             </DokiCard>
 
-            <DokiCard variant="delegation" hover={false}>
-              <div className="flex items-center justify-between mb-4">
+            <DokiCard variant="glass" hover={false} className="p-4 border-purple-500/20 bg-purple-500/5">
+              <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-delegation/20 flex items-center justify-center">
-                    <Share2 className="w-5 h-5 text-delegation" />
+                  <div className="w-9 h-9 rounded-lg bg-purple-500/10 flex items-center justify-center border border-purple-500/10">
+                    <Share2 className="w-4.5 h-4.5 text-purple-500" />
                   </div>
-                  <span className="font-semibold text-foreground">Delegation</span>
+                  <span className="text-sm font-black text-foreground uppercase tracking-widest">Leverage</span>
                 </div>
-                <div className="flex items-center gap-1 text-sm text-delegation font-medium">
-                  <TrendingUp className="w-4 h-4" />
+                <div className="flex items-center gap-1 text-[11px] text-purple-500 font-black uppercase">
+                  <TrendingUp className="w-3.5 h-3.5" />
                   {weeklyData.delegationScore.change}
                 </div>
               </div>
-              <div className="text-4xl font-bold text-foreground mb-2">{weeklyData.delegationScore.current}</div>
-              <p className="text-sm text-muted-foreground">vs {weeklyData.delegationScore.previous} last week</p>
+              <div className="text-3xl font-bold text-foreground tracking-tight">{weeklyData.delegationScore.current}</div>
+              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">vs {weeklyData.delegationScore.previous} baseline</p>
             </DokiCard>
           </div>
 
-          {/* Weekly Stats */}
+          {/* Weekly Stats Block */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <DokiCard variant="elevated" hover={false} className="text-center p-4">
-              <Clock className="w-6 h-6 text-focus mx-auto mb-2" />
-              <p className="text-2xl font-bold text-foreground">{weeklyData.deepWorkHours}h</p>
-              <p className="text-xs text-muted-foreground">Deep Work</p>
+            <DokiCard variant="glass" hover={false} className="text-center p-3.5 border-border/10">
+              <div className="w-8 h-8 rounded-lg bg-primary/5 flex items-center justify-center mx-auto mb-2 text-primary">
+                <Clock className="w-4 h-4" />
+              </div>
+              <p className="text-xl font-bold text-foreground tracking-tight">{weeklyData.deepWorkHours}h</p>
+              <p className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">Flow Time</p>
             </DokiCard>
-            <DokiCard variant="elevated" hover={false} className="text-center p-4">
-              <Users className="w-6 h-6 text-collaboration mx-auto mb-2" />
-              <p className="text-2xl font-bold text-foreground">{weeklyData.meetingsAttended}</p>
-              <p className="text-xs text-muted-foreground">Meetings</p>
+            <DokiCard variant="glass" hover={false} className="text-center p-3.5 border-border/10">
+              <div className="w-8 h-8 rounded-lg bg-blue-500/5 flex items-center justify-center mx-auto mb-2 text-blue-500">
+                <Users className="w-4 h-4" />
+              </div>
+              <p className="text-xl font-bold text-foreground tracking-tight">{weeklyData.meetingsAttended}</p>
+              <p className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">Syncs</p>
             </DokiCard>
-            <DokiCard variant="elevated" hover={false} className="text-center p-4">
-              <Share2 className="w-6 h-6 text-delegation mx-auto mb-2" />
-              <p className="text-2xl font-bold text-foreground">{weeklyData.tasksDelegated}</p>
-              <p className="text-xs text-muted-foreground">Delegated</p>
+            <DokiCard variant="glass" hover={false} className="text-center p-3.5 border-border/10">
+              <div className="w-8 h-8 rounded-lg bg-purple-500/5 flex items-center justify-center mx-auto mb-2 text-purple-500">
+                <Share2 className="w-4 h-4" />
+              </div>
+              <p className="text-xl font-bold text-foreground tracking-tight">{weeklyData.tasksDelegated}</p>
+              <p className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">Moved Items</p>
             </DokiCard>
-            <DokiCard variant="elevated" hover={false} className="text-center p-4">
-              <Target className="w-6 h-6 text-primary mx-auto mb-2" />
-              <p className="text-2xl font-bold text-foreground">{weeklyData.focusStreakDays}</p>
-              <p className="text-xs text-muted-foreground">Day Streak</p>
+            <DokiCard variant="glass" hover={false} className="text-center p-3.5 border-border/10">
+              <div className="w-8 h-8 rounded-lg bg-primary/5 flex items-center justify-center mx-auto mb-2 text-primary">
+                <Target className="w-4 h-4" />
+              </div>
+              <p className="text-xl font-bold text-foreground tracking-tight">{weeklyData.focusStreakDays}d</p>
+              <p className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">Momentum</p>
             </DokiCard>
           </div>
 
-          {/* Chart */}
-          <DokiCard variant="elevated" hover={false}>
-            <h3 className="text-lg font-semibold text-foreground mb-6">Focus Hours by Day</h3>
-            <div className="flex items-end justify-between gap-2 h-40">
+          {/* Chart Section */}
+          <DokiCard variant="glass" hover={false} className="p-5 border-border/10 rounded-2xl">
+            <div className="flex items-center gap-2 mb-6 px-1">
+              <div className="w-7 h-7 rounded-lg bg-primary/5 flex items-center justify-center">
+                <BarChart3 className="w-3.5 h-3.5 text-primary" />
+              </div>
+              <h3 className="text-sm font-black text-muted-foreground uppercase tracking-[0.2em]">Flow Activity</h3>
+            </div>
+            <div className="flex items-end justify-between gap-3 h-32 px-2">
               {weeklyBreakdown.map((day, index) => (
                 <motion.div
                   key={day.day}
                   initial={{ height: 0 }}
                   animate={{ height: `${(day.focus / maxFocus) * 100}%` }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="flex-1 flex flex-col items-center gap-2"
+                  transition={{ duration: 0.8, ease: "easeOut", delay: index * 0.05 }}
+                  className="flex-1 flex flex-col items-center gap-2 group"
                 >
-                  <div 
-                    className="w-full rounded-t-lg gradient-primary"
+                  <div
+                    className="w-full rounded-t-xl gradient-primary opacity-80 group-hover:opacity-100 transition-opacity shadow-sm relative overflow-hidden"
                     style={{ height: '100%' }}
-                  />
-                  <span className="text-xs text-muted-foreground">{day.day}</span>
+                  >
+                    <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-20 transition-opacity" />
+                  </div>
+                  <span className="text-[10px] font-black font-mono text-muted-foreground uppercase tracking-widest">{day.day}</span>
                 </motion.div>
               ))}
             </div>
           </DokiCard>
 
-          {/* Achievements */}
-          <div>
-            <h3 className="text-lg font-semibold text-foreground mb-4">Achievements</h3>
+          {/* Achievements Grid */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-2 px-1">
+              <div className="w-7 h-7 rounded-lg bg-primary/5 flex items-center justify-center">
+                <Target className="w-3.5 h-3.5 text-primary" />
+              </div>
+              <h3 className="text-sm font-black text-muted-foreground uppercase tracking-[0.2em]">Professional Milestones</h3>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {achievements.map((achievement, index) => (
                 <motion.div
                   key={achievement.id}
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: index * 0.1 }}
                 >
-                  <DokiCard 
-                    variant={achievement.earned ? "elevated" : "default"} 
-                    hover={false}
-                    className={cn(!achievement.earned && "opacity-50")}
+                  <DokiCard
+                    variant="glass"
+                    hover={achievement.earned}
+                    className={cn(
+                      "p-4 border-border/10 rounded-2xl group transition-all",
+                      !achievement.earned && "opacity-40 grayscale-[0.5]"
+                    )}
                   >
                     <div className="flex items-start gap-4">
                       <div className={cn(
-                        "w-12 h-12 rounded-xl flex items-center justify-center shrink-0",
-                        achievement.earned ? "gradient-primary" : "bg-muted"
+                        "w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-sm",
+                        achievement.earned ? "gradient-primary text-white" : "bg-muted text-muted-foreground"
                       )}>
-                        <achievement.icon className={cn(
-                          "w-6 h-6",
-                          achievement.earned ? "text-primary-foreground" : "text-muted-foreground"
-                        )} />
+                        <achievement.icon className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <h4 className="font-semibold text-foreground">{achievement.title}</h4>
-                          {achievement.earned && <CheckCircle2 className="w-4 h-4 text-focus" />}
+                          <h4 className="text-sm font-bold text-foreground tracking-tight">{achievement.title}</h4>
+                          {achievement.earned && <CheckCircle2 className="w-3.5 h-3.5 text-primary" />}
                         </div>
-                        <p className="text-sm text-muted-foreground mt-1">{achievement.description}</p>
+                        <p className="text-[11px] font-medium text-muted-foreground mt-1 leading-relaxed">{achievement.description}</p>
                       </div>
                     </div>
                   </DokiCard>
